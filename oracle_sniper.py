@@ -99,7 +99,7 @@ OCI_CONFIG = {
     "user": env("OCI_USER_OCID", required=True),
     "tenancy": TENANCY,
     "fingerprint": env("OCI_FINGERPRINT", required=True),
-    "key_content": env("OCI_PRIVATE_KEY", required=True),
+    "key_content": env("OCI_PRIVATE_KEY", required=True).replace("\\n", "\n").replace("\\r", ""),
     "region": env("OCI_REGION", "ap-mumbai-1"),
 }
 if env("OCI_KEY_PASSPHRASE"):
